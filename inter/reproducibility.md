@@ -1,4 +1,4 @@
-## Reproducing the *MetaboCensoR* filtering for *orbi* dataset
+## Reproducing the *MetaboCensoR* filtering for *inter* dataset
 
 The analysis can be reproduced using either interface:
 - **Shiny app:** Upload the dataset and required auxiliary files, import the supplied [`JSON`](https://github.com/plyush1993/MetaboCensoR_Examples/blob/main/inter/MetaboCensoR_settings_inter_dataset.json) settings, and apply the required filters.
@@ -26,24 +26,24 @@ mc_plot_blank(after_blank,interactive=FALSE)
 # ms params
 ms_options <- mc_ms_parameters(
   # Isotopes
-  iso_rt2 = 0.01,          
-  iso_cor2 = 0.80,        
-  iso_tol_type2 = "da",
-  iso_mz_tol2 = 0.005,
+  iso_rt = 0.01,          
+  iso_cor = 0.80,        
+  iso_tol_type = "da",
+  iso_mz_tol = 0.005,
   # Adducts
-  add_rt2 = 0.005,
-  add_cor2 = 0.80,
-  add_tol_type2 = "da",
-  add_mz_tol2 = 0.005,
+  add_rt = 0.005,
+  add_cor = 0.80,
+  add_tol_type = "da",
+  add_mz_tol = 0.005,
   # Neutral losses
-  nl_rt2 = 0.002,
-  nl_cor2 = 0.95,
-  nl_tol_type2 = "da",
-  nl_mz_tol2 = 0.005,
+  nl_rt = 0.002,
+  nl_cor = 0.95,
+  nl_tol_type = "da",
+  nl_mz_tol = 0.005,
   # In-source fragments
-  isf_rt2 = 0.002,
-  isf_cor2 = 0.8,
-  isf_ms2_check2 = FALSE 
+  isf_rt = 0.002,
+  isf_cor = 0.8,
+  isf_ms2_check = FALSE 
 )
 
 after_ms <- mc_filter_ms(after_blank,parameters = ms_options,filters=c("isotopes","adducts","neutral_losses", "isf"))
