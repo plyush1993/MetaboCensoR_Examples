@@ -34,22 +34,22 @@ mc_plot_blank(after_blank,interactive=FALSE)
 # ms params
 ms_options <- mc_ms_parameters(
   # Isotopes
-  iso_rt2 = 0.01,          
-  iso_cor2 = 0.80,        
-  iso_tol_type2 = "da",
-  iso_mz_tol2 = 0.005,
+  iso_rt = 0.01,          
+  iso_cor = 0.80,        
+  iso_tol_type = "da",
+  iso_mz_tol = 0.005,
   # Adducts
-  add_rt2 = 0.005,
-  add_cor2 = 0.80,
-  add_tol_type2 = "da",
-  add_mz_tol2 = 0.005,
+  add_rt = 0.005,
+  add_cor = 0.80,
+  add_tol_type = "da",
+  add_mz_tol = 0.005,
   # In-source fragments
-  isf_rt2 = 0.01,
-  isf_cor2 = 0.95,
-  isf_ms2_check2 = TRUE,  
+  isf_rt = 0.01,
+  isf_cor = 0.95,
+  isf_ms2_check = TRUE,  
   isf_mgf_id_field = "acquisitionNum",
-  isf_ms2_mz_tol2 = 0.01,        
-  isf_ms2_rel2 = 1
+  isf_ms2_mz_tol = 0.01,        
+  isf_ms2_rel = 1
 )
 
 after_ms <- mc_filter_ms(after_blank,filters=c("isotopes","adducts","isf"), parameters = ms_options, spectra = spectra, adducts = adduct_table)
