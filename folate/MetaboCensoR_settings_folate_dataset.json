@@ -1,9 +1,9 @@
 {
   "format": "MetaboCensoR-analysis-settings",
   "schema_version": 1,
-  "exported_at_utc": "2026-10-30T20:51:39Z",
-  "app_version": "1.5.3",
-  "r_version": "R version 4.1.2 (2021-11-01)",
+  "exported_at_utc": "2026-12-13T16:43:37Z",
+  "app_version": "1.7.0",
+  "r_version": "R version 4.5.0 (2025-04-11 ucrt)",
   "note": "Applied-step snapshots are authoritative. Current controls may differ. Import restores settings only; it does not run filters or restore results. Unapplied steps in the transfer recipe use current controls.",
   "pipeline_order": ["blank", "ms", "qc", "peak"],
   "steps": {
@@ -14,7 +14,7 @@
     "ms": {
       "applied": true,
       "snapshot": {
-        "at_utc": "2026-10-30T20:50:57Z",
+        "at_utc": "2026-12-13T16:43:25Z",
         "parameters": {
           "data_type0": "xcms",
           "row_id_col0": "Feature ID",
@@ -50,6 +50,10 @@
           "add_ppm2": 10,
           "add_min_nm2": 50,
           "add_strict_rt2": true,
+          "add_consistent_nm2": false,
+          "add_prefer2": false,
+          "add_preferred2": "M+H",
+          "add_prefer_pct2": 10,
           "enable_nl2": true,
           "nl_pol2": "negative",
           "nl_cor2": 0.95,
@@ -81,14 +85,14 @@
           "ring_min_anch2": 100000,
           "ring_ratio2": 10,
           "ring_bidirectional2": false,
-          "qc_label_source": "inherit",
-          "qc_label_index": 2,
+          "qc_label_source": "from_rows",
+          "qc_label_index": 3,
           "qc_token_sep": "_",
           "qc_clean_metadata_names": true,
           "qc_metadata_remove_suffixes": [" Peak area", " Peak height", "_Area", "_Height", " Area", " Height"],
-          "value_filters": [],
+          "value_filters": "rsd",
           "value_mode": "group_any",
-          "value_groups": [],
+          "value_groups": "QC",
           "zero_metric": "count",
           "zero_cutoff": 1,
           "mean_cutoff": 5000,
@@ -130,7 +134,11 @@
           "blank_metadata_csv": null,
           "qc_meta_csv": null,
           "qc_metadata_csv": null,
-          "adduct_file2": null,
+          "adduct_file2": {
+            "name": "adducts (nontarget) (for rep).csv",
+            "size_bytes": 2836,
+            "md5": "674bd5db5f4fed29ecbd199d18ef56ac"
+          },
           "nl_file2": null,
           "target_peak_csv": null,
           "isf_mgf_input": null,
@@ -302,151 +310,151 @@
           "qc_labels": [
             {
               "Sample": "NEG_1_QC_pool_n1.mzXML",
-              "Label": "1"
+              "Label": "QC"
             },
             {
               "Sample": "NEG_2_WT_b1_t1.mzXML",
-              "Label": "2"
+              "Label": "WT"
             },
             {
               "Sample": "NEG_3_PM-31_b1_t1.mzXML",
-              "Label": "3"
+              "Label": "PM-31"
             },
             {
               "Sample": "NEG_4_PM-37_b1_t1.mzXML",
-              "Label": "4"
+              "Label": "PM-37"
             },
             {
               "Sample": "NEG_5_KO-6_b1_t1.mzXML",
-              "Label": "5"
+              "Label": "KO-6"
             },
             {
               "Sample": "NEG_6_KO-22_b1_t1.mzXML",
-              "Label": "6"
+              "Label": "KO-22"
             },
             {
               "Sample": "NEG_7_QC_pool_n2.mzXML",
-              "Label": "7"
+              "Label": "QC"
             },
             {
               "Sample": "NEG_8_WT_b2_t1.mzXML",
-              "Label": "8"
+              "Label": "WT"
             },
             {
               "Sample": "NEG_9_PM-31_b2_t1.mzXML",
-              "Label": "9"
+              "Label": "PM-31"
             },
             {
               "Sample": "NEG_10_PM-37_b2_t1.mzXML",
-              "Label": "10"
+              "Label": "PM-37"
             },
             {
               "Sample": "NEG_11_KO-6_b2_t1.mzXML",
-              "Label": "11"
+              "Label": "KO-6"
             },
             {
               "Sample": "NEG_12_KO-22_b2_t1.mzXML",
-              "Label": "12"
+              "Label": "KO-22"
             },
             {
               "Sample": "NEG_13_QC_pool_n3.mzXML",
-              "Label": "13"
+              "Label": "QC"
             },
             {
               "Sample": "NEG_14_WT_b3_t1.mzXML",
-              "Label": "14"
+              "Label": "WT"
             },
             {
               "Sample": "NEG_15_PM-31_b3_t1.mzXML",
-              "Label": "15"
+              "Label": "PM-31"
             },
             {
               "Sample": "NEG_16_PM-37_b3_t1.mzXML",
-              "Label": "16"
+              "Label": "PM-37"
             },
             {
               "Sample": "NEG_17_KO-6_b3_t1.mzXML",
-              "Label": "17"
+              "Label": "KO-6"
             },
             {
               "Sample": "NEG_18_KO-22_b3_t1.mzXML",
-              "Label": "18"
+              "Label": "KO-22"
             },
             {
               "Sample": "NEG_19_QC_pool_n4.mzXML",
-              "Label": "19"
+              "Label": "QC"
             },
             {
               "Sample": "NEG_20_WT_b1_t2.mzXML",
-              "Label": "20"
+              "Label": "WT"
             },
             {
               "Sample": "NEG_21_PM-31_b1_t2.mzXML",
-              "Label": "21"
+              "Label": "PM-31"
             },
             {
               "Sample": "NEG_22_PM-37_b1_t2.mzXML",
-              "Label": "22"
+              "Label": "PM-37"
             },
             {
               "Sample": "NEG_23_KO-6_b1_t2.mzXML",
-              "Label": "23"
+              "Label": "KO-6"
             },
             {
               "Sample": "NEG_24_KO-22_b1_t2.mzXML",
-              "Label": "24"
+              "Label": "KO-22"
             },
             {
               "Sample": "NEG_25_QC_pool_n5.mzXML",
-              "Label": "25"
+              "Label": "QC"
             },
             {
               "Sample": "NEG_26_WT_b2_t2.mzXML",
-              "Label": "26"
+              "Label": "WT"
             },
             {
               "Sample": "NEG_27_PM-31_b2_t2.mzXML",
-              "Label": "27"
+              "Label": "PM-31"
             },
             {
               "Sample": "NEG_28_PM-37_b2_t2.mzXML",
-              "Label": "28"
+              "Label": "PM-37"
             },
             {
               "Sample": "NEG_29_KO-6_b2_t2.mzXML",
-              "Label": "29"
+              "Label": "KO-6"
             },
             {
               "Sample": "NEG_30_KO-22_b2_t2.mzXML",
-              "Label": "30"
+              "Label": "KO-22"
             },
             {
               "Sample": "NEG_31_QC_pool_n6.mzXML",
-              "Label": "31"
+              "Label": "QC"
             },
             {
               "Sample": "NEG_32_WT_b3_t2.mzXML",
-              "Label": "32"
+              "Label": "WT"
             },
             {
               "Sample": "NEG_33_PM-31_b3_t2.mzXML",
-              "Label": "33"
+              "Label": "PM-31"
             },
             {
               "Sample": "NEG_34_PM-37_b3_t2.mzXML",
-              "Label": "34"
+              "Label": "PM-37"
             },
             {
               "Sample": "NEG_35_KO-6_b3_t2.mzXML",
-              "Label": "35"
+              "Label": "KO-6"
             },
             {
               "Sample": "NEG_36_KO-22_b3_t2.mzXML",
-              "Label": "36"
+              "Label": "KO-22"
             },
             {
               "Sample": "NEG_37_QC_pool_n7.mzXML",
-              "Label": "37"
+              "Label": "QC"
             }
           ]
         }
@@ -455,7 +463,7 @@
     "qc": {
       "applied": true,
       "snapshot": {
-        "at_utc": "2026-10-30T20:51:22Z",
+        "at_utc": "2026-12-13T16:43:31Z",
         "parameters": {
           "data_type0": "xcms",
           "row_id_col0": "Feature ID",
@@ -491,6 +499,10 @@
           "add_ppm2": 10,
           "add_min_nm2": 50,
           "add_strict_rt2": true,
+          "add_consistent_nm2": false,
+          "add_prefer2": false,
+          "add_preferred2": "M+H",
+          "add_prefer_pct2": 10,
           "enable_nl2": true,
           "nl_pol2": "negative",
           "nl_cor2": 0.95,
@@ -571,7 +583,11 @@
           "blank_metadata_csv": null,
           "qc_meta_csv": null,
           "qc_metadata_csv": null,
-          "adduct_file2": null,
+          "adduct_file2": {
+            "name": "adducts (nontarget) (for rep).csv",
+            "size_bytes": 2836,
+            "md5": "674bd5db5f4fed29ecbd199d18ef56ac"
+          },
           "nl_file2": null,
           "target_peak_csv": null,
           "isf_mgf_input": null,
@@ -899,7 +915,7 @@
     }
   },
   "compiled_output": {
-    "at_utc": "2026-10-30T20:51:33Z",
+    "at_utc": "2026-12-13T16:43:36Z",
     "parameters": {
       "data_type0": "xcms",
       "row_id_col0": "Feature ID",
@@ -935,6 +951,10 @@
       "add_ppm2": 10,
       "add_min_nm2": 50,
       "add_strict_rt2": true,
+      "add_consistent_nm2": false,
+      "add_prefer2": false,
+      "add_preferred2": "M+H",
+      "add_prefer_pct2": 10,
       "enable_nl2": true,
       "nl_pol2": "negative",
       "nl_cor2": 0.95,
@@ -1015,7 +1035,11 @@
       "blank_metadata_csv": null,
       "qc_meta_csv": null,
       "qc_metadata_csv": null,
-      "adduct_file2": null,
+      "adduct_file2": {
+        "name": "adducts (nontarget) (for rep).csv",
+        "size_bytes": 2836,
+        "md5": "674bd5db5f4fed29ecbd199d18ef56ac"
+      },
       "nl_file2": null,
       "target_peak_csv": null,
       "isf_mgf_input": null,
@@ -1331,7 +1355,7 @@
   },
   "filtered_mgf": null,
   "current_controls": {
-    "at_utc": "2026-10-30T20:51:39Z",
+    "at_utc": "2026-12-13T16:43:37Z",
     "parameters": {
       "data_type0": "xcms",
       "row_id_col0": "Feature ID",
@@ -1367,6 +1391,10 @@
       "add_ppm2": 10,
       "add_min_nm2": 50,
       "add_strict_rt2": true,
+      "add_consistent_nm2": false,
+      "add_prefer2": false,
+      "add_preferred2": "M+H",
+      "add_prefer_pct2": 10,
       "enable_nl2": true,
       "nl_pol2": "negative",
       "nl_cor2": 0.95,
@@ -1448,7 +1476,11 @@
       "blank_metadata_csv": null,
       "qc_meta_csv": null,
       "qc_metadata_csv": null,
-      "adduct_file2": null,
+      "adduct_file2": {
+        "name": "adducts (nontarget) (for rep).csv",
+        "size_bytes": 2836,
+        "md5": "674bd5db5f4fed29ecbd199d18ef56ac"
+      },
       "nl_file2": null,
       "target_peak_csv": null,
       "isf_mgf_input": null,
@@ -1796,6 +1828,10 @@
       "add_ppm2": 10,
       "add_min_nm2": 50,
       "add_strict_rt2": true,
+      "add_consistent_nm2": false,
+      "add_prefer2": false,
+      "add_preferred2": "M+H",
+      "add_prefer_pct2": 10,
       "enable_nl2": true,
       "nl_pol2": "negative",
       "nl_cor2": 0.95,
@@ -1877,7 +1913,12 @@
       "blank_metadata_csv": null,
       "qc_meta_csv": null,
       "qc_metadata_csv": null,
-      "adduct_file2": null,
+      "adduct_file2": {
+        "name": "adducts (nontarget) (for rep).csv",
+        "size_bytes": 2836,
+        "md5": "674bd5db5f4fed29ecbd199d18ef56ac",
+        "content_base64": "TmFtZSxjYWxjLENoYXJnZSxNdWx0LE1hc3MsSW9uX21vZGUsRm9ybXVsYV9hZGQsRm9ybXVs\nYV9kZWQsTXVsdGkNCk0rSCxNKzEuMDA3Mjc2LDEsMSwxLjAwNzI3Nixwb3NpdGl2ZSxIMSxG\nQUxTRSwxDQpNK05INCxNKzE4LjAzMzgyMywxLDEsMTguMDMzODIzLHBvc2l0aXZlLE4xSDQs\nRkFMU0UsMQ0KTStOYSxNKzIyLjk4OTIxOCwxLDEsMjIuOTg5MjE4LHBvc2l0aXZlLE5hMSxG\nQUxTRSwxDQpNK0ssTSszOC45NjMxNTgsMSwxLDM4Ljk2MzE1OCxwb3NpdGl2ZSxLMSxGQUxT\nRSwxDQpNKyxNLTAuMDAwNTQ4NTgsMSwxLC01LjQ5RS0wNCxwb3NpdGl2ZSxGQUxTRSxGQUxT\nRSwxDQpNLUgsTS0xLjAwNzI3NiwtMSwxLC0xLjAwNzI3NixuZWdhdGl2ZSxGQUxTRSxIMSwx\nDQpNLTJILE0vMi0xLjAwNzI3NiwtMiwxLC0xLjAwNzI3NixuZWdhdGl2ZSxGQUxTRSxIMiwx\nDQpNLTNILE0vMy0xLjAwNzI3NiwtMywxLC0xLjAwNzI3NixuZWdhdGl2ZSxGQUxTRSxIMywx\nDQpNK0ZBLUgsTSs0NC45OTgyMDEsLTEsMSw0NC45OTgyMDEsbmVnYXRpdmUsQzFPMkgyLEgx\nLDENCk0rSGFjLUgsTSs1OS4wMTM4NTEsLTEsMSw1OS4wMTM4NTEsbmVnYXRpdmUsQzJPMkg0\nLEgxLDENCk0tLE0rMC4wMDA1NDg1OCwtMSwxLDUuNDlFLTA0LG5lZ2F0aXZlLEZBTFNFLEZB\nTFNFLDENCk0rM0gsTS8zKzEuMDA3Mjc2LDMsMSwxLjAwNzI3Nixwb3NpdGl2ZSxIMyxGQUxT\nRSwxDQpNKzJIK05hLE0vMys4LjMzNDU5MCwzLDEsOC4zMzQ1OSxwb3NpdGl2ZSxIMk5hMSxG\nQUxTRSwxDQpNK0grMk5hLE0vMysxNS43NjYxOTA0LDMsMSwxNS43NjYxOSxwb3NpdGl2ZSxI\nMU5hMixGQUxTRSwxDQpNKzNOYSxNLzMrMjIuOTg5MjE4LDMsMSwyMi45ODkyMTgscG9zaXRp\ndmUsTmEzLEZBTFNFLDENCk0rMkgsTS8yKzEuMDA3Mjc2LDIsMSwxLjAwNzI3Nixwb3NpdGl2\nZSxIMixGQUxTRSwxDQpNK0grTkg0LE0vMis5LjUyMDU1MCwyLDEsOS41MjA1NSxwb3NpdGl2\nZSxIMU4xSDQsRkFMU0UsMQ0KTStIK05hLE0vMisxMS45OTgyNDcsMiwxLDExLjk5ODI0Nyxw\nb3NpdGl2ZSxIMU5hMSxGQUxTRSwxDQpNK0grSyxNLzIrMTkuOTg1MjE3LDIsMSwxOS45ODUy\nMTcscG9zaXRpdmUsSDFLMSxGQUxTRSwxDQpNK0FDTisySCxNLzIrMjEuNTIwNTUwLDIsMSwy\nMS41MjA1NSxwb3NpdGl2ZSxDMkg1TjEsRkFMU0UsMQ0KTSsyTmEsTS8yKzIyLjk4OTIxOCwy\nLDEsMjIuOTg5MjE4LHBvc2l0aXZlLE5hMixGQUxTRSwxDQpNKzJBQ04rMkgsTS8yKzQyLjAz\nMzgyMywyLDEsNDIuMDMzODIzLHBvc2l0aXZlLEM0SDhOMixGQUxTRSwxDQpNKzNBQ04rMkgs\nTS8yKzYyLjU0NzA5NywyLDEsNjIuNTQ3MDk3LHBvc2l0aXZlLEM2SDExTjMsRkFMU0UsMQ0K\nTStDSDNPSCtILE0rMzMuMDMzNDg5LDEsMSwzMy4wMzM0ODkscG9zaXRpdmUsQzFINU8xLEZB\nTFNFLDENCk0rQUNOK0gsTSs0Mi4wMzM4MjMsMSwxLDQyLjAzMzgyMyxwb3NpdGl2ZSxDMkg0\nTjEsRkFMU0UsMQ0KTSsyTmEtSCxNKzQ0Ljk3MTE2MCwxLDEsNDQuOTcxMTYscG9zaXRpdmUs\nTmEyLEgxLDENCk0rSXNvUHJvcCtILE0rNjEuMDY1MzQsMSwxLDYxLjA2NTM0LHBvc2l0aXZl\nLEMzSDlPMSxGQUxTRSwxDQpNK0FDTitOYSxNKzY0LjAxNTc2NSwxLDEsNjQuMDE1NzY1LHBv\nc2l0aXZlLEMySDNOMU5hMSxGQUxTRSwxDQpNKzJLLUgsTSs3Ni45MTkwNDAsMSwxLDc2Ljkx\nOTA0LHBvc2l0aXZlLEsyLEgxLDENCk0rRE1TTytILE0rNzkuMDIxMjIsMSwxLDc5LjAyMTIy\nLHBvc2l0aXZlLEMySDdTMU8xLEZBTFNFLDENCk0rMkFDTitILE0rODMuMDYwMzcwLDEsMSw4\nMy4wNjAzNyxwb3NpdGl2ZSxDNEg3TjIsRkFMU0UsMQ0KTStJc29Qcm9wK05hK0gsTSs4NC4w\nNTUxMSwxLDEsODQuMDU1MTEscG9zaXRpdmUsQzNIOU8xTmExLEZBTFNFLDENCjJNK0gsMk0r\nMS4wMDcyNzYsMSwyLDEuMDA3Mjc2LHBvc2l0aXZlLEgxLEZBTFNFLDINCjJNK05INCwyTSsx\nOC4wMzM4MjMsMSwyLDE4LjAzMzgyMyxwb3NpdGl2ZSxOMUg0LEZBTFNFLDINCjJNK05hLDJN\nKzIyLjk4OTIxOCwxLDIsMjIuOTg5MjE4LHBvc2l0aXZlLE5hMSxGQUxTRSwyDQoyTSszSDJP\nKzJILE0rMjguMDIzMTIsMSwyLDI4LjAyMzEyLHBvc2l0aXZlLEg4TzYsRkFMU0UsMg0KMk0r\nSywyTSszOC45NjMxNTgsMSwyLDM4Ljk2MzE1OCxwb3NpdGl2ZSxLMSxGQUxTRSwyDQoyTStB\nQ04rSCwyTSs0Mi4wMzM4MjMsMSwyLDQyLjAzMzgyMyxwb3NpdGl2ZSxDMkg0TjEsRkFMU0Us\nMg0KMk0rQUNOK05hLDJNKzY0LjAxNTc2NSwxLDIsNjQuMDE1NzY1LHBvc2l0aXZlLEMySDNO\nMU5hMSxGQUxTRSwyDQpNLUgyTy1ILE0tMTkuMDE4MzksLTEsMSwtMTkuMDE4MzksbmVnYXRp\ndmUsRkFMU0UsSDNPMSwxDQpNK05hLTJILE0rMjAuOTc0NjY2LC0xLDEsMjAuOTc0NjY2LG5l\nZ2F0aXZlLE5hMSxIMiwxDQpNK0NsLE0rMzQuOTY5NDAyLC0xLDEsMzQuOTY5NDAyLG5lZ2F0\naXZlLENsMSxGQUxTRSwxDQpNK0stMkgsTSszNi45NDg2MDYsLTEsMSwzNi45NDg2MDYsbmVn\nYXRpdmUsSzEsSDIsMQ0KTStCcixNKzc4LjkxODg4NSwtMSwxLDc4LjkxODg4NSxuZWdhdGl2\nZSxCcjEsRkFMU0UsMQ0KTStURkEtSCxNKzExMi45ODU1ODYsLTEsMSwxMTIuOTg1NTg2LG5l\nZ2F0aXZlLEMyRjNPMkgxLEgxLDENCjJNLUgsMk0tMS4wMDcyNzYsLTEsMiwtMS4wMDcyNzYs\nbmVnYXRpdmUsRkFMU0UsSDEsMg0KMk0rRkEtSCwyTSs0NC45OTgyMDEsLTEsMiw0NC45OTgy\nMDEsbmVnYXRpdmUsQzFPMkgyLEgxLDINCjJNK0hhYy1ILDJNKzU5LjAxMzg1MSwtMSwyLDU5\nLjAxMzg1MSxuZWdhdGl2ZSxDMk8ySDQsSDEsMg0KM00tSCwzTS0xLjAwNzI3NiwtMSwzLDEu\nMDA3Mjc2LG5lZ2F0aXZlLEZBTFNFLEgxLDMNCg=="
+      },
       "nl_file2": null,
       "target_peak_csv": null,
       "isf_mgf_input": null,
