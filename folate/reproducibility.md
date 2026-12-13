@@ -38,7 +38,12 @@ ms_options <- mc_ms_parameters(
   nl_pol = "negative"
 )
 
-after_ms <- mc_filter_ms(imported,parameters = ms_options,filters=c("isotopes","adducts","neutral_losses"))
+adduct_table <- read.csv(
+  "https://raw.githubusercontent.com/plyush1993/MetaboCensoR_Examples/main/folate/adducts%20(nontarget)%20(for%20rep).csv",
+  check.names = FALSE
+)
+
+after_ms <- mc_filter_ms(imported,parameters = ms_options,filters=c("isotopes","adducts","neutral_losses"), adducts = adduct_table)
 after_ms$ms$counts
 print(after_ms) 
 
