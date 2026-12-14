@@ -46,7 +46,12 @@ ms_options <- mc_ms_parameters(
   isf_ms2_check = FALSE 
 )
 
-after_ms <- mc_filter_ms(after_blank,parameters = ms_options,filters=c("isotopes","adducts","neutral_losses", "isf"))
+adduct_table <- read.csv(
+  "https://raw.githubusercontent.com/plyush1993/MetaboCensoR_Examples/main/inter/adducts%20(nontarget)%20(for%20rep).csv",
+  check.names = FALSE
+)
+
+after_ms <- mc_filter_ms(after_blank,parameters = ms_options,filters=c("isotopes","adducts","neutral_losses", "isf"), adducts = adduct_table)
 after_ms$ms$counts
 print(after_ms) 
 
